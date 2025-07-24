@@ -1,3 +1,220 @@
+import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database } from 'lucide-react';
+import { Button } from '@/components/ui/button';
+import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
+import { Badge } from '@/components/ui/badge';
+import Image from 'next/image';
+import Link from 'next/link';
+import { AiReviewForm } from '@/components/ai-review-form';
+
+const socialLinks = [
+  { name: 'GitHub', icon: Github, url: 'https://github.com' },
+  { name: 'LinkedIn', icon: Linkedin, url: 'https://linkedin.com' },
+  { name: 'Email', icon: Mail, url: 'mailto:email@example.com' },
+];
+
+const skills = {
+  frontend: ["React", "Next.js", "Tailwind CSS", "TypeScript", "HTML5", "CSS3"],
+  backend: ["Node.js", "Express.js", "Python", "Django", "PHP"],
+  database: ["MySQL", "PostgreSQL", "MongoDB", "Firebase"],
+  others: ["Docker", "Git", "CI/CD", "REST API", "Linux"]
+}
+
+const projects = [
+  {
+    title: "Sistem Manajemen Inventaris",
+    description: "Aplikasi web untuk melacak dan mengelola inventaris barang untuk usaha kecil dan menengah. Dibangun dengan stack MERN.",
+    image: "https://placehold.co/600x400.png",
+    hint: "inventory management",
+    tags: ["React", "Node.js", "MongoDB", "Manajemen"],
+    liveUrl: "#",
+    githubUrl: "#",
+  },
+  {
+    title: "Aplikasi E-commerce",
+    description: "Platform e-commerce dengan fitur lengkap, termasuk keranjang belanja, gateway pembayaran, dan dasbor admin.",
+    image: "https://placehold.co/600x400.png",
+    hint: "online store",
+    tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
+    liveUrl: "#",
+    githubUrl: "#",
+  },
+  {
+    title: "Website Portofolio Pribadi",
+    description: "Portofolio interaktif untuk menampilkan proyek, keahlian, dan pengalaman. Terintegrasi dengan AI untuk review.",
+    image: "https://placehold.co/600x400.png",
+    hint: "developer portfolio",
+    tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
+    liveUrl: "#",
+    githubUrl: "#",
+  }
+];
+
 export default function Home() {
-  return <></>;
+  return (
+    <div className="flex flex-col min-h-screen bg-background">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+        <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
+          <Link href="/" className="flex items-center space-x-2">
+            <Briefcase className="h-6 w-6 text-primary" />
+            <span className="font-bold font-headline text-xl">DevFolio</span>
+          </Link>
+          <nav className="flex items-center space-x-2">
+            <Button asChild>
+              <a href="/cv.pdf" download="CV-Nama-Anda.pdf">
+                <FileText className="mr-2 h-4 w-4" />
+                Download CV
+              </a>
+            </Button>
+          </nav>
+        </div>
+      </header>
+
+      <main className="flex-grow">
+        <section id="hero" className="container grid grid-cols-1 items-center gap-8 py-20 md:grid-cols-2 md:py-32">
+          <div className="flex flex-col items-start gap-6">
+            <Badge variant="outline" className="border-accent text-accent py-1 px-3">Mahasiswa Teknik Informatika</Badge>
+            <h1 className="font-headline text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl">
+              Nama Anda
+            </h1>
+            <p className="max-w-xl text-lg text-muted-foreground">
+              Seorang profesional IT yang bersemangat dengan keahlian dalam pengembangan web modern dan solusi perangkat lunak. Siap untuk menciptakan aplikasi yang inovatif dan efisien.
+            </p>
+            <div className="flex flex-wrap items-center gap-4">
+              <Button size="lg" asChild>
+                <Link href="#projects">
+                  Lihat Proyek Saya <ArrowRight className="ml-2 h-4 w-4" />
+                </Link>
+              </Button>
+              <div className="flex items-center gap-4">
+                {socialLinks.map((link) => (
+                  <Button key={link.name} variant="outline" size="icon" asChild>
+                    <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
+                      <link.icon className="h-5 w-5" />
+                    </a>
+                  </Button>
+                ))}
+              </div>
+            </div>
+          </div>
+          <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex">
+             <Image src="https://placehold.co/500x500.png" alt="Hero Image" width={500} height={500} className="rounded-full shadow-2xl object-cover" data-ai-hint="developer portrait" />
+             <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg">
+                <div className="flex items-center gap-3">
+                    <div className="bg-primary/10 p-2 rounded-full"><Bot className="h-6 w-6 text-primary" /></div>
+                    <p className="font-semibold text-sm">AI Review Ready!</p>
+                </div>
+             </div>
+          </div>
+        </section>
+
+        <section id="skills" className="w-full bg-secondary py-20 md:py-24">
+          <div className="container">
+            <div className="flex flex-col items-center text-center gap-4 mb-12">
+              <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Keahlian Profesional</h2>
+              <p className="max-w-2xl text-muted-foreground">
+                Kumpulan teknologi dan alat yang saya kuasai untuk membangun aplikasi modern.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+              <Card>
+                <CardHeader className="flex flex-row items-center gap-4"><Code className="h-8 w-8 text-primary"/> <CardTitle className="font-headline">Frontend</CardTitle></CardHeader>
+                <CardContent className="flex flex-wrap gap-2">{skills.frontend.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}</CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center gap-4"><Server className="h-8 w-8 text-primary"/> <CardTitle className="font-headline">Backend</CardTitle></CardHeader>
+                <CardContent className="flex flex-wrap gap-2">{skills.backend.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}</CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center gap-4"><Database className="h-8 w-8 text-primary"/> <CardTitle className="font-headline">Database</CardTitle></CardHeader>
+                <CardContent className="flex flex-wrap gap-2">{skills.database.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}</CardContent>
+              </Card>
+              <Card>
+                <CardHeader className="flex flex-row items-center gap-4"><Briefcase className="h-8 w-8 text-primary"/> <CardTitle className="font-headline">Lainnya</CardTitle></CardHeader>
+                <CardContent className="flex flex-wrap gap-2">{skills.others.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}</CardContent>
+              </Card>
+            </div>
+          </div>
+        </section>
+
+        <section id="projects" className="w-full py-20 md:py-24">
+          <div className="container">
+            <div className="flex flex-col items-center text-center gap-4 mb-12">
+              <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Proyek Unggulan</h2>
+              <p className="max-w-2xl text-muted-foreground">
+                Beberapa proyek yang telah saya kerjakan, menampilkan kemampuan saya dalam praktek.
+              </p>
+            </div>
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
+              {projects.map((project) => (
+                <Card key={project.title} className="flex flex-col overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+                  <CardHeader className="p-0">
+                    <Image src={project.image} alt={project.title} width={600} height={400} className="object-cover" data-ai-hint={project.hint} />
+                  </CardHeader>
+                  <CardContent className="flex-grow p-6">
+                    <CardTitle className="font-headline text-xl mb-2">{project.title}</CardTitle>
+                    <div className="flex flex-wrap gap-2 mb-4">
+                      {project.tags.map(tag => <Badge key={tag} variant="outline" className="font-normal">{tag}</Badge>)}
+                    </div>
+                    <CardDescription>{project.description}</CardDescription>
+                  </CardContent>
+                  <CardFooter className="p-6 pt-0">
+                    <div className="flex w-full justify-end gap-3">
+                      <Button variant="ghost" asChild>
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                          <Github className="mr-2 h-4 w-4" /> GitHub
+                        </a>
+                      </Button>
+                      <Button variant="default" asChild>
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                          <LinkIcon className="mr-2 h-4 w-4" /> Live Demo
+                        </a>
+                      </Button>
+                    </div>
+                  </CardFooter>
+                </Card>
+              ))}
+            </div>
+          </div>
+        </section>
+
+        <section id="ai-review" className="w-full bg-secondary py-20 md:py-24">
+          <div className="container">
+            <div className="flex flex-col items-center text-center gap-4 mb-12">
+              <div className="inline-flex items-center rounded-full bg-primary/10 p-2">
+                <Bot className="h-8 w-8 text-primary" />
+              </div>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">AI Portfolio Review</h2>
+              <p className="max-w-2xl text-muted-foreground">
+                Dapatkan masukan instan untuk portofolio Anda. Salin dan tempel detail proyek atau deskripsi diri Anda di bawah ini untuk dianalisis oleh asisten AI kami.
+              </p>
+            </div>
+            <AiReviewForm />
+          </div>
+        </section>
+      </main>
+
+      <footer className="w-full border-t">
+        <div className="container flex flex-col items-center justify-between gap-4 py-8 md:flex-row">
+          <div className="flex flex-col items-center gap-2 md:items-start">
+            <Link href="/" className="flex items-center space-x-2">
+              <Briefcase className="h-6 w-6 text-primary" />
+              <span className="font-bold font-headline text-xl">DevFolio</span>
+            </Link>
+            <p className="text-sm text-muted-foreground">
+              &copy; {new Date().getFullYear()} Nama Anda. All Rights Reserved.
+            </p>
+          </div>
+          <div className="flex items-center gap-4">
+            {socialLinks.map((link) => (
+              <Button key={link.name} variant="ghost" size="icon" asChild>
+                <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
+                  <link.icon className="h-5 w-5" />
+                </a>
+              </Button>
+            ))}
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
 }
