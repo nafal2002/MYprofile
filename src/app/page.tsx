@@ -8,6 +8,7 @@ import { AiReviewForm } from '@/components/ai-review-form';
 import { ContactForm } from '@/components/contact-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+import { ThemeToggle } from '@/components/theme-toggle';
 
 const navLinks = [
     { name: 'Keahlian', href: '#skills' },
@@ -129,6 +130,7 @@ export default function Home() {
             ))}
           </nav>
           <div className="hidden md:flex items-center space-x-2">
+            <ThemeToggle />
             <Button asChild className="transition-transform duration-300 hover:scale-105">
               <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
                 <FileText className="mr-2 h-4 w-4" />
@@ -151,6 +153,7 @@ export default function Home() {
                       <Briefcase className="h-6 w-6 text-primary" />
                       <span className="font-bold font-headline text-xl">DevFolio</span>
                     </Link>
+                    <ThemeToggle />
                   </div>
                   <nav className="flex flex-col items-start space-y-4 p-4">
                     {navLinks.map((link) => (
