@@ -144,6 +144,27 @@ export const experiences = [
     company: "Universitas Pelita Bangsa",
     date: "2021 - 2025",
     description: "Fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data. Aktif dalam himpunan mahasiswa dan beberapa proyek akademik.",
+  },
+  {
+    icon: School,
+    title: "SMK Negeri 1 Cikarang Utara",
+    company: "Teknik Komputer dan Jaringan",
+    date: "2018 - 2021",
+    description: "Lulus dengan fokus pada dasar-dasar jaringan komputer, perakitan perangkat keras, dan administrasi sistem.",
+  },
+  {
+    icon: School,
+    title: "MTs Al-Mujahidin",
+    company: "Pendidikan Dasar Menengah",
+    date: "2015 - 2018",
+    description: "Menyelesaikan pendidikan tingkat menengah pertama.",
+  },
+  {
+    icon: School,
+    title: "SDN Karang Asih 12",
+    company: "Pendidikan Dasar",
+    date: "2009 - 2015",
+    description: "Menyelesaikan pendidikan tingkat dasar.",
   }
 ];
 
