@@ -23,7 +23,7 @@ export default function RootLayout({
           rel="stylesheet"
         ></link>
       </head>
-      <body className="font-body antialiased">
+      <body className="font-body antialiased animated-background">
         <ThemeProvider
             attribute="class"
             defaultTheme="system"

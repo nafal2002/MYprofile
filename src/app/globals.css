@@ -66,4 +66,16 @@
   body {
     @apply bg-background text-foreground;
   }
+
+  .animated-background {
+    @apply bg-gradient-to-br from-background via-secondary to-background;
+    background-size: 200% 200%;
+    animation: gradient-bg 15s ease infinite;
+  }
+
+  .dark .animated-background {
+    @apply bg-gradient-to-br from-background via-secondary to-background;
+    background-size: 200% 200%;
+    animation: gradient-bg 15s ease infinite;
+  }
 }

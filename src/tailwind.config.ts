@@ -105,7 +105,12 @@ const config = {
         "bounce-slow": {
           "0%, 100%": { transform: "translateY(-5%)", animationTimingFunction: "cubic-bezier(0.8, 0, 1, 1)" },
           "50%": { transform: "translateY(0)", animationTimingFunction: "cubic-bezier(0, 0, 0.2, 1)" },
-        }
+        },
+        "gradient-bg": {
+          '0%': { backgroundPosition: '0% 50%' },
+          '50%': { backgroundPosition: '100% 50%' },
+          '100%': { backgroundPosition: '0% 50%' },
+        },
       },
       animation: {
         "accordion-down": "accordion-down 0.2s ease-out",
@@ -117,6 +122,7 @@ const config = {
         "slide-in-from-right": "slide-in-from-right 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards",
         "zoom-in": "zoom-in 0.6s ease-in-out forwards",
         "bounce-slow": "bounce-slow 2s infinite",
+        "gradient-bg": "gradient-bg 15s ease infinite",
       },
       animationDelay: {
         '100': '100ms',
