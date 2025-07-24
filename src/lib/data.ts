@@ -1,4 +1,9 @@
 import { Briefcase, Code, Database, Github, Linkedin, Mail, School, Server } from "lucide-react";
+import fs from 'fs';
+import path from 'path';
+import matter from 'gray-matter';
+import { remark } from 'remark';
+import html from 'remark-html';
 
 export const navLinks = [
     { name: 'Keahlian', href: '#skills' },
@@ -164,103 +169,56 @@ export const testimonials = [
   }
 ];
 
-export const blogPosts = [
-    {
-        slug: "memahami-peran-genai-dalam-pengembangan-web-modern",
-        title: "Memahami Peran GenAI dalam Pengembangan Web Modern",
-        description: "Sebuah pengantar tentang bagaimana kecerdasan buatan generatif mengubah cara kita membangun aplikasi web.",
-        image: "https://placehold.co/600x400.png",
-        hint: "ai web",
-        date: "15 Juli 2024",
-        content: `
-## Pendahuluan
+const postsDirectory = path.join(process.cwd(), 'src/content/blog');
 
-Kecerdasan Buatan Generatif, atau GenAI, telah menjadi kekuatan transformatif dalam berbagai industri, dan pengembangan web bukanlah pengecualian. Dari pembuatan kode hingga desain antarmuka, GenAI membuka kemungkinan baru yang sebelumnya hanya ada dalam fiksi ilmiah.
+export function getSortedPostsData() {
+  const fileNames = fs.readdirSync(postsDirectory);
+  const allPostsData = fileNames.map(fileName => {
+    const slug = fileName.replace(/\.md$/, '');
+    const fullPath = path.join(postsDirectory, fileName);
+    const fileContents = fs.readFileSync(fullPath, 'utf8');
+    const matterResult = matter(fileContents);
 
-## Apa itu GenAI?
+    return {
+      slug,
+      ...(matterResult.data as { title: string; date: string; description: string; image: string; hint: string }),
+    };
+  });
 
-GenAI adalah cabang dari kecerdasan buatan yang berfokus pada pembuatan konten baru, seperti teks, gambar, musik, dan kode. Model seperti GPT (Generative Pre-trained Transformer) dilatih pada kumpulan data yang sangat besar untuk "mempelajari" pola dan struktur, yang memungkinkan mereka menghasilkan output yang koheren dan relevan secara kontekstual.
-
-## GenAI dalam Pengembangan Frontend
-
-Di sisi frontend, GenAI dapat digunakan untuk:
-
-- **Pembuatan Komponen**: Secara otomatis menghasilkan komponen UI berdasarkan deskripsi teks atau sketsa desain.
-- **Desain Responsif**: Menyesuaikan tata letak secara cerdas untuk berbagai ukuran layar.
-- **Personalisasi Konten**: Menampilkan konten yang berbeda kepada pengguna berdasarkan perilaku dan preferensi mereka.
-
-## GenAI dalam Pengembangan Backend
-
-Di backend, GenAI dapat membantu dalam:
-
-- **Penulisan Kode Otomatis**: Menghasilkan boilerplate code, fungsi, atau bahkan seluruh layanan API.
-- **Optimisasi Query Database**: Menganalisis dan menyarankan cara yang lebih efisien untuk mengambil data.
-- **Deteksi Anomali**: Memantau log server untuk mendeteksi perilaku yang tidak biasa atau ancaman keamanan.
-
-## Kesimpulan
-
-GenAI bukan lagi sekadar konsep masa depan; ia adalah alat yang kuat yang tersedia bagi pengembang saat ini. Dengan memanfaatkannya secara efektif, kita dapat mempercepat proses pengembangan, meningkatkan kualitas kode, dan menciptakan pengalaman pengguna yang lebih kaya dan lebih personal.
-        `
-    },
-    {
-        slug: "panduan-memulai-proyek-iot-dengan-raspberry-pi",
-        title: "Panduan Memulai Proyek IOT dengan Raspberry Pi",
-        description: "Langkah-langkah praktis untuk membangun proyek Internet of Things pertama Anda menggunakan Raspberry Pi dan Python.",
-        image: "https://placehold.co/600x400.png",
-        hint: "iot raspberrypi",
-        date: "28 Juni 2024",
-        content: `
-## Pendahuluan
-
-Internet of Things (IoT) adalah tentang menghubungkan perangkat sehari-hari ke internet, memungkinkan mereka untuk mengirim dan menerima data. Raspberry Pi, dengan ukurannya yang kecil dan harganya yang terjangkau, adalah platform yang sempurna untuk memulai petualangan IoT Anda.
-
-## Apa yang Anda Butuhkan?
-
-- Raspberry Pi (Model 3 atau 4 direkomendasikan)
-- Kartu MicroSD (minimal 8GB)
-- Catu Daya USB-C
-- Sensor (misalnya, sensor suhu DHT11)
-- Breadboard dan kabel jumper
-
-## Langkah 1: Menyiapkan Raspberry Pi
-
-Instal Raspberry Pi OS ke kartu MicroSD Anda menggunakan Raspberry Pi Imager. Setelah terpasang, masukkan kartu ke Raspberry Pi, hubungkan ke monitor dan keyboard, dan ikuti petunjuk penyiapan awal.
-
-## Langkah 2: Menghubungkan Sensor
-
-Hubungkan sensor suhu DHT11 ke pin GPIO Raspberry Pi menggunakan breadboard. Biasanya, Anda akan menghubungkan pin VCC ke 3.3V, GND ke Ground, dan Data ke salah satu pin GPIO (misalnya, GPIO 4).
-
-## Langkah 3: Membaca Data Sensor dengan Python
-
-Instal pustaka yang diperlukan:
-\`\`\`bash
-pip install Adafruit_DHT
-\`\`\`
-
-Buat skrip Python untuk membaca data dari sensor:
-\`\`\`python
-import Adafruit_DHT
-import time
-
-sensor = Adafruit_DHT.DHT11
-pin = 4
-
-while True:
-    humidity, temperature = Adafruit_DHT.read_retry(sensor, pin)
-    if humidity is not None and temperature is not None:
-        print(f'Suhu={temperature:.1f}°C Kelembaban={humidity:.1f}%')
-    else:
-        print('Gagal membaca data dari sensor')
-    time.sleep(2)
-\`\`\`
-
-## Langkah 4: Mengirim Data ke Cloud
-
-Selanjutnya, Anda dapat mengirim data ini ke platform IoT seperti Firebase, AWS IoT, atau Thingspeak untuk visualisasi dan analisis lebih lanjut.
-
-Selamat! Anda telah membuat proyek IoT pertama Anda.
-        `
+  return allPostsData.sort((a, b) => {
+    if (new Date(a.date) < new Date(b.date)) {
+      return 1;
+    } else {
+      return -1;
     }
-];
+  });
+}
 
-    
+export function getAllPostSlugs() {
+  const fileNames = fs.readdirSync(postsDirectory);
+  return fileNames.map(fileName => {
+    return {
+      params: {
+        slug: fileName.replace(/\.md$/, ''),
+      },
+    };
+  });
+}
+
+export async function getPostData(slug: string) {
+  const fullPath = path.join(postsDirectory, `${slug}.md`);
+  const fileContents = fs.readFileSync(fullPath, 'utf8');
+
+  const matterResult = matter(fileContents);
+
+  const processedContent = await remark()
+    .use(html)
+    .process(matterResult.content);
+  const contentHtml = processedContent.toString();
+
+  return {
+    slug,
+    contentHtml,
+    ...(matterResult.data as { title: string; date: string; description: string; image: string; hint: string }),
+  };
+}

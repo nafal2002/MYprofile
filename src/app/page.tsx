@@ -10,11 +10,13 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { BackToTopButton } from '@/components/back-to-top-button';
-import { navLinks, socialLinks, skills, projects, experiences, testimonials, blogPosts } from '@/lib/data';
+import { navLinks, socialLinks, skills, projects, experiences, testimonials, getSortedPostsData } from '@/lib/data';
 import { CopyButton } from '@/components/copy-button';
 
 export default function Home() {
   const email = 'nafalmumtaz93@gmail.com';
+  const blogPosts = getSortedPostsData();
+
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-fade-in-down">
@@ -153,15 +155,8 @@ export default function Home() {
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, i) => (
                 <Card key={project.title} className="flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 group animate-fade-in-up" style={{animationDelay: `${i * 150}ms`}}>
-                   <CardHeader className="p-0 overflow-hidden relative">
-                    <Link href={`/project/${project.slug}`}>
-                      <Image src={project.image} alt={project.title} width={600} height={400} className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={project.hint} />
-                      <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
-                        <span className="text-white font-semibold flex items-center gap-2 bg-black/50 px-4 py-2 rounded-md">
-                          <ArrowRight className="h-4 w-4" /> Lihat Detail
-                        </span>
-                      </div>
-                    </Link>
+                  <CardHeader className="p-0 overflow-hidden">
+                    <Image src={project.image} alt={project.title} width={600} height={400} className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={project.hint} />
                   </CardHeader>
                   <CardContent className="flex-grow p-6">
                     <CardTitle className="font-headline text-xl mb-2">{project.title}</CardTitle>
@@ -348,5 +343,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

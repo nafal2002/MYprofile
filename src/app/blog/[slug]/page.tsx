@@ -1,7 +1,7 @@
 
 'use server';
 
-import { blogPosts } from '@/lib/data';
+import { getPostData, getAllPostSlugs } from '@/lib/data';
 import { notFound } from 'next/navigation';
 import Image from 'next/image';
 import { Badge } from '@/components/ui/badge';
@@ -16,24 +16,24 @@ type BlogPostPageProps = {
 };
 
 export async function generateMetadata({ params }: BlogPostPageProps) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
-
-  if (!post) {
+  try {
+    const post = await getPostData(params.slug);
+    return {
+      title: `${post.title} | DevFolio`,
+      description: post.description,
+    };
+  } catch (error) {
     return {
       title: 'Artikel Tidak Ditemukan',
     };
   }
-
-  return {
-    title: `${post.title} | DevFolio`,
-    description: post.description,
-  };
 }
 
 export default async function BlogPostPage({ params }: BlogPostPageProps) {
-  const post = blogPosts.find((p) => p.slug === params.slug);
-
-  if (!post) {
+  let post;
+  try {
+    post = await getPostData(params.slug);
+  } catch (error) {
     notFound();
   }
 
@@ -74,7 +74,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
           </div>
           <div
             className="prose prose-lg dark:prose-invert max-w-none mx-auto"
-            dangerouslySetInnerHTML={{ __html: post.content }}
+            dangerouslySetInnerHTML={{ __html: post.contentHtml }}
           ></div>
         </article>
       </main>
@@ -90,9 +90,6 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
 }
 
 export async function generateStaticParams() {
-  return blogPosts.map((post) => ({
-    slug: post.slug,
-  }));
+  const paths = getAllPostSlugs();
+  return paths.map(p => ({ slug: p.params.slug }));
 }
-
-    
