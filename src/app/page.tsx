@@ -1,4 +1,4 @@
-import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send } from 'lucide-react';
+import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send, Quote, School, Calendar, User } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -6,6 +6,7 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { AiReviewForm } from '@/components/ai-review-form';
 import { ContactForm } from '@/components/contact-form';
+import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 
 const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/nafal2002' },
@@ -24,7 +25,7 @@ const projects = [
   {
     title: "Sistem Manajemen Inventaris",
     description: "Aplikasi web untuk melacak dan mengelola inventaris barang untuk usaha kecil dan menengah. Dibangun dengan stack MERN.",
-    image: "https://placehold.co/600x400.png",
+    image: "https://i.ibb.co/3k5g2fW/inventory-management.png",
     hint: "inventory management",
     tags: ["React", "Node.js", "MongoDB", "Manajemen"],
     liveUrl: "https://github.com/nafal2002/inventory-management-system",
@@ -33,7 +34,7 @@ const projects = [
   {
     title: "Aplikasi E-commerce",
     description: "Platform e-commerce dengan fitur lengkap, termasuk keranjang belanja, gateway pembayaran, dan dasbor admin.",
-    image: "https://placehold.co/600x400.png",
+    image: "https://i.ibb.co/qNb1BqY/ecommerce-app.png",
     hint: "online store",
     tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
     liveUrl: "https://github.com/nafal2002/ecommerce-app",
@@ -42,13 +43,67 @@ const projects = [
   {
     title: "Website Portofolio Pribadi",
     description: "Portofolio interaktif untuk menampilkan proyek, keahlian, dan pengalaman. Terintegrasi dengan AI untuk review.",
-    image: "https://placehold.co/600x400.png",
+    image: "https://i.ibb.co/L5hB1fP/personal-portfolio.png",
     hint: "developer portfolio",
     tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
     liveUrl: "https://github.com/nafal2002/personal-portfolio",
     githubUrl: "https://github.com/nafal2002/personal-portfolio",
   }
 ];
+
+const experiences = [
+  {
+    icon: Briefcase,
+    title: "Software Engineer Intern",
+    company: "Tech Corp",
+    date: "Jun 2023 - Ags 2023",
+    description: "Mengembangkan dan memelihara fitur untuk aplikasi web utama menggunakan React dan Node.js. Berkolaborasi dengan tim produk untuk memberikan solusi teknis.",
+  },
+  {
+    icon: School,
+    title: "Sarjana Teknik Informatika",
+    company: "Universitas Teknologi",
+    date: "2020 - 2024",
+    description: "Fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data. Aktif dalam himpunan mahasiswa dan beberapa proyek akademik.",
+  }
+];
+
+const testimonials = [
+  {
+    name: "Dr. Budi Santoso",
+    title: "Dosen Pembimbing Akademik",
+    quote: "Nafal adalah mahasiswa yang sangat berdedikasi dan cepat belajar. Kemampuan analisis dan pemecahan masalahnya sangat baik, ia memiliki potensi besar di industri teknologi.",
+    avatar: "https://placehold.co/100x100.png",
+    hint: "male professor",
+  },
+  {
+    name: "Siti Rahayu",
+    title: "Project Manager, Tech Corp",
+    quote: "Selama magang, Nafal menunjukkan inisiatif yang tinggi dan mampu beradaptasi dengan cepat. Kontribusinya pada proyek sangat berarti dan kualitas kerjanya melampaui ekspektasi.",
+    avatar: "https://placehold.co/100x100.png",
+    hint: "female manager",
+  }
+];
+
+const blogPosts = [
+    {
+        title: "Memahami Peran GenAI dalam Pengembangan Web Modern",
+        description: "Sebuah pengantar tentang bagaimana kecerdasan buatan generatif mengubah cara kita membangun aplikasi web.",
+        image: "https://placehold.co/600x400.png",
+        hint: "ai web",
+        date: "15 Juli 2024",
+        url: "#"
+    },
+    {
+        title: "Panduan Memulai Proyek IOT dengan Raspberry Pi",
+        description: "Langkah-langkah praktis untuk membangun proyek Internet of Things pertama Anda menggunakan Raspberry Pi dan Python.",
+        image: "https://placehold.co/600x400.png",
+        hint: "iot raspberrypi",
+        date: "28 Juni 2024",
+        url: "#"
+    }
+];
+
 
 export default function Home() {
   return (
@@ -172,8 +227,106 @@ export default function Home() {
             </div>
           </div>
         </section>
+        
+        <section id="experience" className="w-full bg-secondary py-20 md:py-24">
+            <div className="container">
+                <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
+                    <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Pengalaman & Pendidikan</h2>
+                    <p className="max-w-2xl text-muted-foreground">
+                        Perjalanan karir dan akademis yang telah saya tempuh.
+                    </p>
+                </div>
+                <div className="relative max-w-2xl mx-auto">
+                    <div className="absolute left-1/2 top-0 h-full w-0.5 bg-border -translate-x-1/2"></div>
+                    {experiences.map((exp, i) => (
+                        <div key={i} className={`relative flex items-center gap-8 mb-12 animate-fade-in-up`} style={{animationDelay: `${i * 200}ms`}}>
+                            <div className={`flex-1 text-right ${i % 2 !== 0 ? 'order-1 md:order-3' : 'order-1'}`}>
+                                <h3 className="font-headline text-xl font-semibold">{exp.title}</h3>
+                                <p className="text-primary font-medium">{exp.company}</p>
+                                <p className="text-sm text-muted-foreground mb-2">{exp.description}</p>
+                                <div className="inline-flex items-center gap-2 text-sm text-muted-foreground bg-secondary px-2 py-1 rounded">
+                                    <Calendar className="h-4 w-4" />
+                                    <span>{exp.date}</span>
+                                </div>
+                            </div>
+                            <div className="relative z-10 order-2">
+                                <div className="flex h-12 w-12 items-center justify-center rounded-full bg-primary text-primary-foreground shadow-lg ring-8 ring-secondary">
+                                    <exp.icon className="h-6 w-6"/>
+                                </div>
+                            </div>
+                            <div className={`flex-1 ${i % 2 !== 0 ? 'order-3 md:order-1' : 'order-3'}`}></div>
+                        </div>
+                    ))}
+                </div>
+            </div>
+        </section>
 
-        <section id="ai-review" className="w-full bg-secondary py-20 md:py-24">
+        <section id="testimonials" className="w-full py-20 md:py-24">
+            <div className="container">
+                <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
+                    <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Apa Kata Mereka</h2>
+                    <p className="max-w-2xl text-muted-foreground">
+                        Testimoni dari rekan kerja dan mentor yang pernah bekerja sama dengan saya.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {testimonials.map((testimonial, i) => (
+                        <Card key={i} className="animate-fade-in-up transition-all duration-300 hover:shadow-xl hover:-translate-y-2" style={{animationDelay: `${i * 150}ms`}}>
+                            <CardContent className="p-6">
+                                <div className="flex gap-4">
+                                    <Quote className="h-8 w-8 text-primary/50 -scale-x-100" />
+                                    <blockquote className="text-muted-foreground italic">"{testimonial.quote}"</blockquote>
+                                </div>
+                            </CardContent>
+                            <CardFooter className="p-6 pt-0 flex items-center gap-4">
+                                <Avatar className="h-12 w-12">
+                                    <AvatarImage src={testimonial.avatar} alt={testimonial.name} data-ai-hint={testimonial.hint} />
+                                    <AvatarFallback><User /></AvatarFallback>
+                                </Avatar>
+                                <div>
+                                    <p className="font-semibold">{testimonial.name}</p>
+                                    <p className="text-sm text-muted-foreground">{testimonial.title}</p>
+                                </div>
+                            </CardFooter>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+        </section>
+        
+        <section id="blog" className="w-full bg-secondary py-20 md:py-24">
+            <div className="container">
+                <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
+                    <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Blog & Artikel</h2>
+                    <p className="max-w-2xl text-muted-foreground">
+                       Tulisan dan pemikiran saya seputar teknologi dan pengembangan.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    {blogPosts.map((post, i) => (
+                         <Card key={post.title} className="flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 group animate-fade-in-up" style={{animationDelay: `${i * 150}ms`}}>
+                            <CardHeader className="p-0 overflow-hidden">
+                                <Image src={post.image} alt={post.title} width={600} height={300} className="object-cover transition-transform duration-500 group-hover:scale-105 h-48 w-full" data-ai-hint={post.hint} />
+                            </CardHeader>
+                            <CardContent className="flex-grow p-6">
+                                <p className="text-sm text-muted-foreground mb-2">{post.date}</p>
+                                <CardTitle className="font-headline text-xl mb-2">{post.title}</CardTitle>
+                                <CardDescription>{post.description}</CardDescription>
+                            </CardContent>
+                            <CardFooter className="p-6 pt-0">
+                                <Button asChild variant="outline">
+                                    <Link href={post.url}>
+                                        Baca Selengkapnya <ArrowRight className="ml-2 h-4 w-4" />
+                                    </Link>
+                                </Button>
+                            </CardFooter>
+                        </Card>
+                    ))}
+                </div>
+            </div>
+        </section>
+
+        <section id="ai-review" className="w-full py-20 md:py-24 bg-card">
           <div className="container">
             <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <div className="inline-flex items-center rounded-full bg-primary/10 p-2 animate-pulse">
@@ -188,7 +341,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="w-full py-20 md:py-24">
+        <section id="contact" className="w-full bg-secondary py-20 md:py-24">
           <div className="container">
             <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <div className="inline-flex items-center rounded-full bg-primary/10 p-2">
