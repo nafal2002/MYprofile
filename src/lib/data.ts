@@ -163,17 +163,17 @@ export const testimonials = [
     hint: "female professor",
   },
   {
-    name: "Dr. Budi Santoso",
-    title: "Dosen Pembimbing Akademik",
-    quote: "Nafal adalah mahasiswa yang sangat berdedikasi dan cepat belajar. Kemampuan analisis dan pemecahan masalahnya sangat baik, ia memiliki potensi besar di industri teknologi.",
+    name: "Arif Susilo, S.Kom., M.Kom.",
+    title: "Dosen Penguji I",
+    quote: "Presentasi Nafal saat sidang sangat jelas dan terstruktur. Ia mampu menjawab pertanyaan-pertanyaan penguji dengan percaya diri dan menunjukkan pemahaman mendalam tentang proyeknya.",
     avatar: "https://placehold.co/100x100.png",
     hint: "male professor",
   },
   {
-    name: "Siti Rahayu",
-    title: "Project Manager, Tech Corp",
-    quote: "Selama magang, Nafal menunjukkan inisiatif yang tinggi dan mampu beradaptasi dengan cepat. Kontribusinya pada proyek sangat berarti dan kualitas kerjanya melampaui ekspektasi.",
+    name: "Muhammad Najamuddin Dwi Miharja, S.Kom., M.Kom.",
+    title: "Dosen Penguji II",
+    quote: "Proyek yang dikerjakan Nafal sangat relevan dengan kebutuhan industri saat ini. Metodologi penelitian dan implementasi teknisnya sangat baik.",
     avatar: "https://placehold.co/100x100.png",
-    hint: "female manager",
+    hint: "male professor",
   }
 ];
