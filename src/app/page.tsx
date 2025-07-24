@@ -27,7 +27,7 @@ export default function Home() {
         <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
             <Briefcase className="h-6 w-6 text-primary" />
-            <span className="font-bold font-headline text-xl">DevFolio</span>
+            <span className="font-bold font-headline text-xl">Nafal</span>
           </Link>
           <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
             {navLinks.map((link) => (
@@ -60,7 +60,7 @@ export default function Home() {
                     <div className="flex items-center justify-between p-4 border-b">
                         <Link href="/" className="flex items-center space-x-2">
                         <Briefcase className="h-6 w-6 text-primary" />
-                        <span className="font-bold font-headline text-xl">DevFolio</span>
+                        <span className="font-bold font-headline text-xl">Nafal</span>
                         </Link>
                         <ThemeToggle />
                     </div>
@@ -289,7 +289,7 @@ export default function Home() {
           <div className="flex flex-col items-center gap-2 md:items-start">
             <Link href="/" className="flex items-center space-x-2">
               <Briefcase className="h-6 w-6 text-primary" />
-              <span className="font-bold font-headline text-xl">DevFolio</span>
+              <span className="font-bold font-headline text-xl">Nafal</span>
             </Link>
             <p className="text-sm text-muted-foreground">
               &copy; {new Date().getFullYear()} Nafal Mumtaz Fuadi. All Rights Reserved.
@@ -314,5 +314,3 @@ export default function Home() {
     </div>
   );
 }
-
-    

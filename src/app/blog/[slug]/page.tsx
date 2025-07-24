@@ -19,7 +19,7 @@ export async function generateMetadata({ params }: BlogPostPageProps) {
   try {
     const post = await getPostData(params.slug);
     return {
-      title: `${post.title} | DevFolio`,
+      title: `${post.title} | Nafal`,
       description: post.description,
     };
   } catch (error) {

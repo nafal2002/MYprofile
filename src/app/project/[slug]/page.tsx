@@ -26,7 +26,7 @@ export async function generateMetadata({ params }: ProjectPageProps) {
   }
 
   return {
-    title: `${project.title} | DevFolio`,
+    title: `${project.title} | Nafal`,
     description: project.description,
   };
 }

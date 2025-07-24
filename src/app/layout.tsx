@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 import { ThemeProvider } from '@/components/theme-provider';
 
 export const metadata: Metadata = {
-  title: 'DevFolio',
+  title: 'Nafal',
   description: 'Personal portfolio of Nafal Mumtaz Fuadi, an IT professional and informatics student.',
 };
 
