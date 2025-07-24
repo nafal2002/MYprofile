@@ -23,7 +23,7 @@ const projects = [
   {
     title: "Sistem Manajemen Inventaris",
     description: "Aplikasi web untuk melacak dan mengelola inventaris barang untuk usaha kecil dan menengah. Dibangun dengan stack MERN.",
-    image: "/inventaris.png",
+    image: "https://placehold.co/600x400.png",
     hint: "inventory management",
     tags: ["React", "Node.js", "MongoDB", "Manajemen"],
     liveUrl: "#",
@@ -32,7 +32,7 @@ const projects = [
   {
     title: "Aplikasi E-commerce",
     description: "Platform e-commerce dengan fitur lengkap, termasuk keranjang belanja, gateway pembayaran, dan dasbor admin.",
-    image: "/ecommerce.png",
+    image: "https://placehold.co/600x400.png",
     hint: "online store",
     tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
     liveUrl: "#",
@@ -41,7 +41,7 @@ const projects = [
   {
     title: "Website Portofolio Pribadi",
     description: "Portofolio interaktif untuk menampilkan proyek, keahlian, dan pengalaman. Terintegrasi dengan AI untuk review.",
-    image: "/portfolio.png",
+    image: "https://placehold.co/600x400.png",
     hint: "developer portfolio",
     tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
     liveUrl: "#",
@@ -52,7 +52,7 @@ const projects = [
 export default function Home() {
   return (
     <div className="flex flex-col min-h-screen bg-background">
-      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-fade-in-down">
         <div className="container flex h-14 max-w-screen-2xl items-center justify-between">
           <Link href="/" className="flex items-center space-x-2">
             <Briefcase className="h-6 w-6 text-primary" />
@@ -71,7 +71,7 @@ export default function Home() {
 
       <main className="flex-grow">
         <section id="hero" className="container grid grid-cols-1 items-center gap-8 py-20 md:grid-cols-2 md:py-32">
-          <div className="flex flex-col items-start gap-6">
+          <div className="flex flex-col items-start gap-6 animate-fade-in-right">
             <Badge variant="outline" className="border-accent text-accent py-1 px-3">Mahasiswa Teknik Informatika</Badge>
             <h1 className="font-headline text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl">
               Nafal Mumtaz Fuadi
@@ -96,9 +96,9 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex">
+          <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex animate-fade-in-left">
              <Image src="/photo.png" alt="Hero Image" width={500} height={500} className="rounded-full shadow-2xl object-cover" data-ai-hint="man portrait" />
-             <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg">
+             <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg animate-pulse">
                 <div className="flex items-center gap-3">
                     <div className="bg-primary/10 p-2 rounded-full"><Bot className="h-6 w-6 text-primary" /></div>
                     <p className="font-semibold text-sm">AI Review Ready!</p>
@@ -109,13 +109,13 @@ export default function Home() {
 
         <section id="skills" className="w-full bg-secondary py-20 md:py-24">
           <div className="container">
-            <div className="flex flex-col items-center text-center gap-4 mb-12">
+            <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Keahlian Profesional</h2>
               <p className="max-w-2xl text-muted-foreground">
                 Kumpulan teknologi dan alat yang saya kuasai untuk membangun aplikasi modern.
               </p>
             </div>
-            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4">
+            <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-4 animate-fade-in-up" style={{animationDelay: '0.2s'}}>
               <Card>
                 <CardHeader className="flex flex-row items-center gap-4"><Code className="h-8 w-8 text-primary"/> <CardTitle className="font-headline">Frontend</CardTitle></CardHeader>
                 <CardContent className="flex flex-wrap gap-2">{skills.frontend.map(s => <Badge key={s} variant="secondary">{s}</Badge>)}</CardContent>
@@ -138,15 +138,15 @@ export default function Home() {
 
         <section id="projects" className="w-full py-20 md:py-24">
           <div className="container">
-            <div className="flex flex-col items-center text-center gap-4 mb-12">
+            <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Proyek Unggulan</h2>
               <p className="max-w-2xl text-muted-foreground">
                 Beberapa proyek yang telah saya kerjakan, menampilkan kemampuan saya dalam praktek.
               </p>
             </div>
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
-              {projects.map((project) => (
-                <Card key={project.title} className="flex flex-col overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl">
+              {projects.map((project, i) => (
+                <Card key={project.title} className="flex flex-col overflow-hidden transition-transform duration-300 ease-in-out hover:-translate-y-2 hover:shadow-xl animate-fade-in-up" style={{animationDelay: `${i * 0.1}s`}}>
                   <CardHeader className="p-0">
                     <Image src={project.image} alt={project.title} width={600} height={400} className="object-cover" data-ai-hint={project.hint} />
                   </CardHeader>
@@ -179,7 +179,7 @@ export default function Home() {
 
         <section id="ai-review" className="w-full bg-secondary py-20 md:py-24">
           <div className="container">
-            <div className="flex flex-col items-center text-center gap-4 mb-12">
+            <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <div className="inline-flex items-center rounded-full bg-primary/10 p-2">
                 <Bot className="h-8 w-8 text-primary" />
               </div>
