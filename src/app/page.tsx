@@ -63,7 +63,7 @@ const experiences = [
     icon: School,
     title: "Sarjana Teknik Informatika",
     company: "Universitas Pelita Bangsa",
-    date: "2020 - 2024",
+    date: "2021 - 2025",
     description: "Fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data. Aktif dalam himpunan mahasiswa dan beberapa proyek akademik.",
   }
 ];
