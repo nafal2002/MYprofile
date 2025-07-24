@@ -28,7 +28,7 @@ const projects = [
     image: "https://i.ibb.co/3k5g2fW/inventory-management.png",
     hint: "inventory management",
     tags: ["React", "Node.js", "MongoDB", "Manajemen"],
-    liveUrl: "https://github.com/nafal2002/inventory-management-system",
+    liveUrl: "https://github.com/nafal2002",
     githubUrl: "https://github.com/nafal2002/inventory-management-system",
   },
   {
@@ -37,7 +37,7 @@ const projects = [
     image: "https://i.ibb.co/qNb1BqY/ecommerce-app.png",
     hint: "online store",
     tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
-    liveUrl: "https://github.com/nafal2002/ecommerce-app",
+    liveUrl: "https://github.com/nafal2002",
     githubUrl: "https://github.com/nafal2002/ecommerce-app",
   },
   {
@@ -46,7 +46,7 @@ const projects = [
     image: "https://i.ibb.co/L5hB1fP/personal-portfolio.png",
     hint: "developer portfolio",
     tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
-    liveUrl: "https://github.com/nafal2002/personal-portfolio",
+    liveUrl: "https://github.com/nafal2002",
     githubUrl: "https://github.com/nafal2002/personal-portfolio",
   }
 ];
@@ -62,7 +62,7 @@ const experiences = [
   {
     icon: School,
     title: "Sarjana Teknik Informatika",
-    company: "Universitas Teknologi",
+    company: "Universitas Pelita Bangsa",
     date: "2020 - 2024",
     description: "Fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data. Aktif dalam himpunan mahasiswa dan beberapa proyek akademik.",
   }
