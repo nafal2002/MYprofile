@@ -158,18 +158,11 @@ export default function Home() {
                     <CardDescription>{project.description}</CardDescription>
                   </CardContent>
                   <CardFooter className="p-6 pt-0">
-                    <div className="flex w-full justify-end gap-3">
-                      <Button variant="ghost" asChild className="transition-colors duration-300 hover:bg-accent/50">
-                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
-                          <Github className="mr-2 h-4 w-4" /> GitHub
-                        </a>
-                      </Button>
-                      <Button variant="default" asChild className="transition-transform duration-300 hover:scale-105">
-                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
-                          <LinkIcon className="mr-2 h-4 w-4" /> Live Demo
-                        </a>
-                      </Button>
-                    </div>
+                     <Button asChild className="w-full">
+                        <Link href={`/project/${project.slug}`}>
+                            Lihat Detail Proyek <ArrowRight className="ml-2 h-4 w-4" />
+                        </Link>
+                    </Button>
                   </CardFooter>
                 </Card>
               ))}
