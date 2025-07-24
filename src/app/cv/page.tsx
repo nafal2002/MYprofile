@@ -1,4 +1,6 @@
 
+"use client";
+
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Badge } from '@/components/ui/badge';
 import { Button } from '@/components/ui/button';
@@ -27,7 +29,7 @@ export default function CVPage() {
                                 Profesional IT yang bersemangat dengan keahlian dalam pengembangan web modern dan solusi perangkat lunak, siap untuk menciptakan aplikasi yang inovatif dan efisien.
                             </p>
                         </div>
-                        <Button onClick={() => window.print()} className="fixed top-4 right-4 print:hidden">
+                        <Button onClick={() => typeof window !== 'undefined' && window.print()} className="fixed top-4 right-4 print:hidden">
                             <Download className="mr-2 h-4 w-4" />
                             Simpan ke PDF
                         </Button>
@@ -162,4 +164,3 @@ export default function CVPage() {
         </div>
     );
 }
-
