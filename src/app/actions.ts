@@ -4,13 +4,6 @@ import { portfolioReview, type PortfolioReviewInput } from '@/ai/flows/portfolio
 import { z } from 'zod';
 import { Resend } from 'resend';
 
-// Cek apakah API Key ada di environment variables
-if (!process.env.RESEND_API_KEY) {
-  console.error("Missing RESEND_API_KEY environment variable. Contact form will not work.");
-}
-
-const resend = new Resend(process.env.RESEND_API_KEY);
-
 export async function getPortfolioReview(input: PortfolioReviewInput): Promise<{ success: boolean, feedback?: string | null, error?: string }> {
   try {
     const result = await portfolioReview(input);
@@ -32,11 +25,13 @@ const contactFormSchema = z.object({
 
 export async function sendContactMessage(data: z.infer<typeof contactFormSchema>): Promise<{ success: boolean, error?: string }> {
     try {
-        const validatedData = contactFormSchema.parse(data);
-
         if (!process.env.RESEND_API_KEY) {
+          console.error("Missing RESEND_API_KEY environment variable. Contact form will not work.");
           throw new Error("Resend API key is not configured.");
         }
+        
+        const resend = new Resend(process.env.RESEND_API_KEY);
+        const validatedData = contactFormSchema.parse(data);
 
         const { data: emailData, error } = await resend.emails.send({
           from: 'onboarding@resend.dev', // Ganti dengan domain Anda jika sudah diverifikasi
