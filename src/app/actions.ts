@@ -19,12 +19,20 @@ export async function getPortfolioReview(input: PortfolioReviewInput): Promise<{
   }
 }
 
+const ProjectExplainerInputSchema = z.object({
+  githubUrl: z.string().url().describe('The URL of the public GitHub repository.'),
+});
+
 export async function explainProject(input: ProjectExplainerInput): Promise<{ success: boolean, data?: ProjectExplainerOutput | null, error?: string }> {
   try {
-    const result = await projectExplainer(input);
+    const validatedInput = ProjectExplainerInputSchema.parse(input);
+    const result = await projectExplainer(validatedInput);
     return { success: true, data: result };
   } catch (error: any) {
     console.error('Error in project explainer action:', error);
+    if (error instanceof z.ZodError) {
+      return { success: false, error: 'URL GitHub yang Anda masukkan tidak valid.' };
+    }
     return { success: false, error: error.message || 'Terjadi kesalahan pada server saat memproses permintaan Anda.' };
   }
 }
@@ -74,5 +82,3 @@ export async function sendContactMessage(data: z.infer<typeof contactFormSchema>
         return { success: false, error: 'Terjadi kesalahan pada server saat mengirim pesan.' };
     }
 }
-
-    

@@ -9,16 +9,16 @@
  */
 
 import { ai } from '@/ai/genkit';
-import { z } from 'genkit';
+import { z } from 'zod';
 import wav from 'wav';
 
 // Define Input and Output Schemas
-export const ProjectExplainerInputSchema = z.object({
+const ProjectExplainerInputSchema = z.object({
   githubUrl: z.string().url().describe('The URL of the public GitHub repository.'),
 });
 export type ProjectExplainerInput = z.infer<typeof ProjectExplainerInputSchema>;
 
-export const ProjectExplainerOutputSchema = z.object({
+const ProjectExplainerOutputSchema = z.object({
   title: z.string().describe('A catchy and descriptive title for the project.'),
   description: z.string().describe('A concise, one-sentence summary of the project.'),
   technologies: z.array(z.string()).describe('A list of key technologies, frameworks, or libraries used.'),
@@ -157,5 +157,3 @@ const projectExplainerFlow = ai.defineFlow(
     };
   }
 );
-
-    
