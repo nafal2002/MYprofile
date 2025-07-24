@@ -23,7 +23,7 @@ const projects = [
   {
     title: "Sistem Manajemen Inventaris",
     description: "Aplikasi web untuk melacak dan mengelola inventaris barang untuk usaha kecil dan menengah. Dibangun dengan stack MERN.",
-    image: "https://placehold.co/600x400.png",
+    image: "/inventaris.png",
     hint: "inventory management",
     tags: ["React", "Node.js", "MongoDB", "Manajemen"],
     liveUrl: "#",
@@ -32,7 +32,7 @@ const projects = [
   {
     title: "Aplikasi E-commerce",
     description: "Platform e-commerce dengan fitur lengkap, termasuk keranjang belanja, gateway pembayaran, dan dasbor admin.",
-    image: "https://placehold.co/600x400.png",
+    image: "/ecommerce.png",
     hint: "online store",
     tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
     liveUrl: "#",
@@ -41,7 +41,7 @@ const projects = [
   {
     title: "Website Portofolio Pribadi",
     description: "Portofolio interaktif untuk menampilkan proyek, keahlian, dan pengalaman. Terintegrasi dengan AI untuk review.",
-    image: "https://placehold.co/600x400.png",
+    image: "/portfolio.png",
     hint: "developer portfolio",
     tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
     liveUrl: "#",
