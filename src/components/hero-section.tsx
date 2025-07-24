@@ -12,9 +12,11 @@ import { socialLinks } from '@/lib/data';
 
 export function HeroSection() {
   const [mousePosition, setMousePosition] = useState({ x: 0, y: 0 });
+  const [isMounted, setIsMounted] = useState(false);
   const email = 'nafalmumtaz93@gmail.com';
 
   useEffect(() => {
+    setIsMounted(true);
     const handleMouseMove = (event: MouseEvent) => {
       setMousePosition({ x: event.clientX, y: event.clientY });
     };
@@ -27,12 +29,12 @@ export function HeroSection() {
   }, []);
 
   const parallax = (factor: number) => {
-    if (typeof window !== 'undefined') {
-        const x = (mousePosition.x - window.innerWidth / 2) * factor;
-        const y = (mousePosition.y - window.innerHeight / 2) * factor;
-        return { transform: `translate(${x}px, ${y}px)` };
+    if (!isMounted) {
+        return {};
     }
-    return {};
+    const x = (mousePosition.x - window.innerWidth / 2) * factor;
+    const y = (mousePosition.y - window.innerHeight / 2) * factor;
+    return { transform: `translate(${x}px, ${y}px)` };
   };
 
   return (
