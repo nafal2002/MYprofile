@@ -10,7 +10,7 @@ import Link from 'next/link';
 
 export default function CVPage() {
     const email = 'nafalmumtaz93@gmail.com';
-    const phone = '+62 812 3456 7890'; // Ganti dengan nomor telepon Anda
+    const phone = '+62 89604563179'; // Ganti dengan nomor telepon Anda
 
     return (
         <div className="bg-background text-foreground font-body">
