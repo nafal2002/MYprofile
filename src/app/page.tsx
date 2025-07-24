@@ -10,111 +10,7 @@ import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { BackToTopButton } from '@/components/back-to-top-button';
-
-const navLinks = [
-    { name: 'Keahlian', href: '#skills' },
-    { name: 'Proyek', href: '#projects' },
-    { name: 'Pengalaman', href: '#experience' },
-    { name: 'Blog', href: '#blog' },
-    { name: 'Kontak', href: '#contact' },
-];
-
-const socialLinks = [
-  { name: 'GitHub', icon: Github, url: 'https://github.com/nafal2002' },
-  { name: 'LinkedIn', icon: Linkedin, url: 'https://linkedin.com' },
-  { name: 'Email', icon: Mail, url: 'mailto:email@example.com' },
-];
-
-const skills = {
-  frontend: ["React", "Next.js", "Tailwind CSS", "TypeScript", "HTML5", "CSS3"],
-  backend: ["Node.js", "Express.js", "Python", "Django", "PHP"],
-  database: ["MySQL", "PostgreSQL", "MongoDB", "Firebase"],
-  others: ["Docker", "Git", "CI/CD", "REST API", "Linux", "IOT"]
-}
-
-const projects = [
-  {
-    title: "Sistem Manajemen Inventaris",
-    description: "Aplikasi web untuk melacak dan mengelola inventaris barang untuk usaha kecil dan menengah. Dibangun dengan stack MERN.",
-    image: "https://i.ibb.co/3k5g2fW/inventory-management.png",
-    hint: "inventory management",
-    tags: ["React", "Node.js", "MongoDB", "Manajemen"],
-    liveUrl: "https://github.com/nafal2002",
-    githubUrl: "https://github.com/nafal2002/inventory-management-system",
-  },
-  {
-    title: "Aplikasi E-commerce",
-    description: "Platform e-commerce dengan fitur lengkap, termasuk keranjang belanja, gateway pembayaran, dan dasbor admin.",
-    image: "https://i.ibb.co/qNb1BqY/ecommerce-app.png",
-    hint: "online store",
-    tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
-    liveUrl: "https://github.com/nafal2002",
-    githubUrl: "https://github.com/nafal2002/ecommerce-app",
-  },
-  {
-    title: "Website Portofolio Pribadi",
-    description: "Portofolio interaktif untuk menampilkan proyek, keahlian, dan pengalaman. Terintegrasi dengan AI untuk review.",
-    image: "https://i.ibb.co/L5hB1fP/personal-portfolio.png",
-    hint: "developer portfolio",
-    tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
-    liveUrl: "https://github.com/nafal2002",
-    githubUrl: "https://github.com/nafal2002/personal-portfolio",
-  }
-];
-
-const experiences = [
-  {
-    icon: Briefcase,
-    title: "Software Engineer Intern",
-    company: "Tech Corp",
-    date: "Jun 2023 - Ags 2023",
-    description: "Mengembangkan dan memelihara fitur untuk aplikasi web utama menggunakan React dan Node.js. Berkolaborasi dengan tim produk untuk memberikan solusi teknis.",
-  },
-  {
-    icon: School,
-    title: "Sarjana Teknik Informatika",
-    company: "Universitas Pelita Bangsa",
-    date: "2021 - 2025",
-    description: "Fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data. Aktif dalam himpunan mahasiswa dan beberapa proyek akademik.",
-  }
-];
-
-const testimonials = [
-  {
-    name: "Dr. Budi Santoso",
-    title: "Dosen Pembimbing Akademik",
-    quote: "Nafal adalah mahasiswa yang sangat berdedikasi dan cepat belajar. Kemampuan analisis dan pemecahan masalahnya sangat baik, ia memiliki potensi besar di industri teknologi.",
-    avatar: "https://placehold.co/100x100.png",
-    hint: "male professor",
-  },
-  {
-    name: "Siti Rahayu",
-    title: "Project Manager, Tech Corp",
-    quote: "Selama magang, Nafal menunjukkan inisiatif yang tinggi dan mampu beradaptasi dengan cepat. Kontribusinya pada proyek sangat berarti dan kualitas kerjanya melampaui ekspektasi.",
-    avatar: "https://placehold.co/100x100.png",
-    hint: "female manager",
-  }
-];
-
-const blogPosts = [
-    {
-        title: "Memahami Peran GenAI dalam Pengembangan Web Modern",
-        description: "Sebuah pengantar tentang bagaimana kecerdasan buatan generatif mengubah cara kita membangun aplikasi web.",
-        image: "https://placehold.co/600x400.png",
-        hint: "ai web",
-        date: "15 Juli 2024",
-        url: "#"
-    },
-    {
-        title: "Panduan Memulai Proyek IOT dengan Raspberry Pi",
-        description: "Langkah-langkah praktis untuk membangun proyek Internet of Things pertama Anda menggunakan Raspberry Pi dan Python.",
-        image: "https://placehold.co/600x400.png",
-        hint: "iot raspberrypi",
-        date: "28 Juni 2024",
-        url: "#"
-    }
-];
-
+import { navLinks, socialLinks, skills, projects, experiences, testimonials, blogPosts } from '@/lib/data';
 
 export default function Home() {
   return (
@@ -130,48 +26,50 @@ export default function Home() {
               <Link key={link.name} href={link.href} className="text-foreground/60 transition-colors hover:text-foreground/80">{link.name}</Link>
             ))}
           </nav>
-          <div className="hidden md:flex items-center space-x-2">
-            <ThemeToggle />
-            <Button asChild className="transition-transform duration-300 hover:scale-105">
-              <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
-                <FileText className="mr-2 h-4 w-4" />
-                Download CV
-              </a>
-            </Button>
-          </div>
-          <div className="md:hidden">
-            <Sheet>
-              <SheetTrigger asChild>
-                <Button variant="ghost" size="icon">
-                  <Menu className="h-6 w-6" />
-                  <span className="sr-only">Buka Menu</span>
+          <div className="flex items-center gap-2">
+            <div className="hidden md:flex items-center space-x-2">
+                <ThemeToggle />
+                <Button asChild className="transition-transform duration-300 hover:scale-105">
+                <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
+                    <FileText className="mr-2 h-4 w-4" />
+                    Download CV
+                </a>
                 </Button>
-              </SheetTrigger>
-              <SheetContent side="right">
-                <div className="flex flex-col h-full">
-                  <div className="flex items-center justify-between p-4 border-b">
-                    <Link href="/" className="flex items-center space-x-2">
-                      <Briefcase className="h-6 w-6 text-primary" />
-                      <span className="font-bold font-headline text-xl">DevFolio</span>
-                    </Link>
-                    <ThemeToggle />
-                  </div>
-                  <nav className="flex flex-col items-start space-y-4 p-4">
-                    {navLinks.map((link) => (
-                      <Link key={link.name} href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">{link.name}</Link>
-                    ))}
-                  </nav>
-                  <div className="mt-auto p-4">
-                    <Button asChild className="w-full">
-                      <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
-                        <FileText className="mr-2 h-4 w-4" />
-                        Download CV
-                      </a>
+            </div>
+            <div className="md:hidden">
+                <Sheet>
+                <SheetTrigger asChild>
+                    <Button variant="ghost" size="icon">
+                    <Menu className="h-6 w-6" />
+                    <span className="sr-only">Buka Menu</span>
                     </Button>
-                  </div>
-                </div>
-              </SheetContent>
-            </Sheet>
+                </SheetTrigger>
+                <SheetContent side="right" className="w-full">
+                    <div className="flex flex-col h-full">
+                    <div className="flex items-center justify-between p-4 border-b">
+                        <Link href="/" className="flex items-center space-x-2">
+                        <Briefcase className="h-6 w-6 text-primary" />
+                        <span className="font-bold font-headline text-xl">DevFolio</span>
+                        </Link>
+                        <ThemeToggle />
+                    </div>
+                    <nav className="flex flex-col items-start space-y-4 p-4">
+                        {navLinks.map((link) => (
+                        <Link key={link.name} href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">{link.name}</Link>
+                        ))}
+                    </nav>
+                    <div className="mt-auto p-4">
+                        <Button asChild className="w-full">
+                        <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
+                            <FileText className="mr-2 h-4 w-4" />
+                            Download CV
+                        </a>
+                        </Button>
+                    </div>
+                    </div>
+                </SheetContent>
+                </Sheet>
+            </div>
           </div>
         </div>
       </header>
@@ -366,7 +264,7 @@ export default function Home() {
                             </CardContent>
                             <CardFooter className="p-6 pt-0">
                                 <Button asChild variant="outline">
-                                    <Link href={post.url}>
+                                    <Link href={`/blog/${post.slug}`}>
                                         Baca Selengkapnya <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
                                 </Button>
