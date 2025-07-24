@@ -97,7 +97,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex">
-             <Image src="https://firebasestorage.googleapis.com/v0/b/app-hosting-project.appspot.com/o/images%2Fphoto.jpg?alt=media" alt="Hero Image" width={500} height={500} className="rounded-full shadow-2xl object-cover" />
+             <Image src="https://placehold.co/500x500.png" alt="Hero Image" width={500} height={500} className="rounded-full shadow-2xl object-cover" data-ai-hint="man portrait" />
              <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg">
                 <div className="flex items-center gap-3">
                     <div className="bg-primary/10 p-2 rounded-full"><Bot className="h-6 w-6 text-primary" /></div>
