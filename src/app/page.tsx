@@ -79,8 +79,11 @@ export default function Home() {
       </header>
 
       <main className="flex-grow">
-        <section id="hero" className="container grid grid-cols-1 items-center gap-8 py-20 md:grid-cols-2 md:py-32">
-          <div className="flex flex-col items-start gap-6 animate-slide-in-from-left">
+        <section id="hero" className="relative container grid grid-cols-1 items-center gap-8 py-20 md:grid-cols-2 md:py-32 overflow-hidden">
+          <div className="stars"></div>
+          <div className="stars2"></div>
+          <div className="stars3"></div>
+          <div className="relative z-10 flex flex-col items-start gap-6 animate-slide-in-from-left">
             <Badge variant="outline" className="border-accent text-accent py-1 px-3 animate-fade-in">Mahasiswa Teknik Informatika</Badge>
             <h1 className="font-headline text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl animate-fade-in animation-delay-200">
               Nafal Mumtaz Fuadi
@@ -109,7 +112,7 @@ export default function Home() {
               </div>
             </div>
           </div>
-          <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex animate-slide-in-from-right">
+          <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex animate-slide-in-from-right z-10">
              <Image src="https://avatars.githubusercontent.com/u/92731254?v=4" alt="Nafal Mumtaz Fuadi" width={500} height={500} className="rounded-full shadow-2xl object-cover aspect-square animate-zoom-in" />
              <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg animate-bounce-slow">
                 <div className="flex items-center gap-3">
