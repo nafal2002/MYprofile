@@ -1,4 +1,4 @@
-import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send, Quote, School, Calendar, User } from 'lucide-react';
+import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send, Quote, School, Calendar, User, Menu } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -7,6 +7,15 @@ import Link from 'next/link';
 import { AiReviewForm } from '@/components/ai-review-form';
 import { ContactForm } from '@/components/contact-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
+import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
+
+const navLinks = [
+    { name: 'Keahlian', href: '#skills' },
+    { name: 'Proyek', href: '#projects' },
+    { name: 'Pengalaman', href: '#experience' },
+    { name: 'Blog', href: '#blog' },
+    { name: 'Kontak', href: '#contact' },
+];
 
 const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/nafal2002' },
@@ -114,14 +123,52 @@ export default function Home() {
             <Briefcase className="h-6 w-6 text-primary" />
             <span className="font-bold font-headline text-xl">DevFolio</span>
           </Link>
-          <nav className="flex items-center space-x-2">
+          <nav className="hidden md:flex items-center space-x-6 text-sm font-medium">
+            {navLinks.map((link) => (
+              <Link key={link.name} href={link.href} className="text-foreground/60 transition-colors hover:text-foreground/80">{link.name}</Link>
+            ))}
+          </nav>
+          <div className="hidden md:flex items-center space-x-2">
             <Button asChild className="transition-transform duration-300 hover:scale-105">
               <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
                 <FileText className="mr-2 h-4 w-4" />
                 Download CV
               </a>
             </Button>
-          </nav>
+          </div>
+          <div className="md:hidden">
+            <Sheet>
+              <SheetTrigger asChild>
+                <Button variant="ghost" size="icon">
+                  <Menu className="h-6 w-6" />
+                  <span className="sr-only">Buka Menu</span>
+                </Button>
+              </SheetTrigger>
+              <SheetContent side="right">
+                <div className="flex flex-col h-full">
+                  <div className="flex items-center justify-between p-4 border-b">
+                    <Link href="/" className="flex items-center space-x-2">
+                      <Briefcase className="h-6 w-6 text-primary" />
+                      <span className="font-bold font-headline text-xl">DevFolio</span>
+                    </Link>
+                  </div>
+                  <nav className="flex flex-col items-start space-y-4 p-4">
+                    {navLinks.map((link) => (
+                      <Link key={link.name} href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">{link.name}</Link>
+                    ))}
+                  </nav>
+                  <div className="mt-auto p-4">
+                    <Button asChild className="w-full">
+                      <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
+                        <FileText className="mr-2 h-4 w-4" />
+                        Download CV
+                      </a>
+                    </Button>
+                  </div>
+                </div>
+              </SheetContent>
+            </Sheet>
+          </div>
         </div>
       </header>
 
@@ -163,7 +210,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="skills" className="w-full bg-secondary py-20 md:py-24">
+        <section id="skills" className="w-full bg-secondary py-20 md:py-24 scroll-mt-20">
           <div className="container">
             <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Keahlian Profesional</h2>
@@ -187,7 +234,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="projects" className="w-full py-20 md:py-24">
+        <section id="projects" className="w-full py-20 md:py-24 scroll-mt-20">
           <div className="container">
             <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Proyek Unggulan</h2>
@@ -228,7 +275,7 @@ export default function Home() {
           </div>
         </section>
         
-        <section id="experience" className="w-full bg-secondary py-20 md:py-24">
+        <section id="experience" className="w-full bg-secondary py-20 md:py-24 scroll-mt-20">
             <div className="container">
                 <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Pengalaman & Pendidikan</h2>
@@ -261,7 +308,7 @@ export default function Home() {
             </div>
         </section>
 
-        <section id="testimonials" className="w-full py-20 md:py-24">
+        <section id="testimonials" className="w-full py-20 md:py-24 scroll-mt-20">
             <div className="container">
                 <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Apa Kata Mereka</h2>
@@ -294,7 +341,7 @@ export default function Home() {
             </div>
         </section>
         
-        <section id="blog" className="w-full bg-secondary py-20 md:py-24">
+        <section id="blog" className="w-full bg-secondary py-20 md:py-24 scroll-mt-20">
             <div className="container">
                 <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
                     <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Blog & Artikel</h2>
@@ -326,7 +373,7 @@ export default function Home() {
             </div>
         </section>
 
-        <section id="ai-review" className="w-full py-20 md:py-24 bg-card">
+        <section id="ai-review" className="w-full py-20 md:py-24 bg-card scroll-mt-20">
           <div className="container">
             <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <div className="inline-flex items-center rounded-full bg-primary/10 p-2 animate-pulse">
@@ -341,7 +388,7 @@ export default function Home() {
           </div>
         </section>
 
-        <section id="contact" className="w-full bg-secondary py-20 md:py-24">
+        <section id="contact" className="w-full bg-secondary py-20 md:py-24 scroll-mt-20">
           <div className="container">
             <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
               <div className="inline-flex items-center rounded-full bg-primary/10 p-2">
