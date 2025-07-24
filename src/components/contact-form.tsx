@@ -12,6 +12,7 @@ import { Card, CardContent } from "@/components/ui/card";
 import { Form, FormControl, FormField, FormItem, FormLabel, FormMessage } from "@/components/ui/form";
 import { useToast } from "@/hooks/use-toast";
 import { Loader2, Send } from "lucide-react";
+import { sendContactMessage } from "@/app/actions";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Nama harus memiliki setidaknya 2 karakter." }),
@@ -36,17 +37,22 @@ export function ContactForm() {
 
   const onSubmit = async (data: FormData) => {
     setLoading(true);
-    // Simulate API call
-    await new Promise(resolve => setTimeout(resolve, 1500));
+    const result = await sendContactMessage(data);
     setLoading(false);
 
-    console.log("Contact form submitted:", data);
-
-    toast({
-      title: "Pesan Terkirim!",
-      description: "Terima kasih telah menghubungi saya. Saya akan segera membalasnya.",
-    });
-    form.reset();
+    if (result.success) {
+      toast({
+        title: "Pesan Terkirim!",
+        description: "Terima kasih telah menghubungi saya. Saya akan segera membalasnya.",
+      });
+      form.reset();
+    } else {
+      toast({
+        variant: "destructive",
+        title: "Gagal Mengirim Pesan",
+        description: result.error || "Terjadi kesalahan yang tidak diketahui. Silakan coba lagi.",
+      });
+    }
   };
 
   return (
