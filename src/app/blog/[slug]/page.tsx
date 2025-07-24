@@ -1,3 +1,4 @@
+
 'use server';
 
 import { blogPosts } from '@/lib/data';
@@ -93,3 +94,5 @@ export async function generateStaticParams() {
     slug: post.slug,
   }));
 }
+
+    
