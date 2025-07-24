@@ -16,7 +16,7 @@ const skills = {
   frontend: ["React", "Next.js", "Tailwind CSS", "TypeScript", "HTML5", "CSS3"],
   backend: ["Node.js", "Express.js", "Python", "Django", "PHP"],
   database: ["MySQL", "PostgreSQL", "MongoDB", "Firebase"],
-  others: ["Docker", "Git", "CI/CD", "REST API", "Linux"]
+  others: ["Docker", "Git", "CI/CD", "REST API", "Linux", "IOT"]
 }
 
 const projects = [
