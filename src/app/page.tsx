@@ -7,7 +7,7 @@ import Link from 'next/link';
 import { AiReviewForm } from '@/components/ai-review-form';
 
 const socialLinks = [
-  { name: 'GitHub', icon: Github, url: 'https://github.com' },
+  { name: 'GitHub', icon: Github, url: 'https://github.com/nafal2002' },
   { name: 'LinkedIn', icon: Linkedin, url: 'https://linkedin.com' },
   { name: 'Email', icon: Mail, url: 'mailto:email@example.com' },
 ];
@@ -23,29 +23,29 @@ const projects = [
   {
     title: "Sistem Manajemen Inventaris",
     description: "Aplikasi web untuk melacak dan mengelola inventaris barang untuk usaha kecil dan menengah. Dibangun dengan stack MERN.",
-    image: "https://placehold.co/600x400.png",
+    image: "/project-1.png",
     hint: "inventory management",
     tags: ["React", "Node.js", "MongoDB", "Manajemen"],
-    liveUrl: "#",
-    githubUrl: "#",
+    liveUrl: "https://github.com/nafal2002/inventory-management-system",
+    githubUrl: "https://github.com/nafal2002/inventory-management-system",
   },
   {
     title: "Aplikasi E-commerce",
     description: "Platform e-commerce dengan fitur lengkap, termasuk keranjang belanja, gateway pembayaran, dan dasbor admin.",
-    image: "https://placehold.co/600x400.png",
+    image: "/project-2.png",
     hint: "online store",
     tags: ["Next.js", "Tailwind CSS", "Stripe", "E-commerce"],
-    liveUrl: "#",
-    githubUrl: "#",
+    liveUrl: "https://github.com/nafal2002/ecommerce-app",
+    githubUrl: "https://github.com/nafal2002/ecommerce-app",
   },
   {
     title: "Website Portofolio Pribadi",
     description: "Portofolio interaktif untuk menampilkan proyek, keahlian, dan pengalaman. Terintegrasi dengan AI untuk review.",
-    image: "https://placehold.co/600x400.png",
+    image: "/project-3.png",
     hint: "developer portfolio",
     tags: ["Next.js", "GenAI", "TypeScript", "Portfolio"],
-    liveUrl: "#",
-    githubUrl: "#",
+    liveUrl: "https://github.com/nafal2002/personal-portfolio",
+    githubUrl: "https://github.com/nafal2002/personal-portfolio",
   }
 ];
 
@@ -97,7 +97,7 @@ export default function Home() {
             </div>
           </div>
           <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex animate-fade-in-left">
-             <Image src="/photo.png" alt="Hero Image" width={500} height={500} className="rounded-full shadow-2xl object-cover" data-ai-hint="man portrait" />
+             <Image src="/photo.jpg" alt="Hero Image" width={500} height={500} className="rounded-full shadow-2xl object-cover" data-ai-hint="man portrait" />
              <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg animate-pulse">
                 <div className="flex items-center gap-3">
                     <div className="bg-primary/10 p-2 rounded-full"><Bot className="h-6 w-6 text-primary" /></div>
