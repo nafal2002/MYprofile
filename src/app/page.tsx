@@ -41,10 +41,10 @@ export default function Home() {
             <div className="hidden md:flex items-center space-x-2">
                 <ThemeToggle />
                 <Button asChild className="transition-transform duration-300 hover:scale-105">
-                <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
+                  <Link href="/cv" target="_blank">
                     <FileText className="mr-2 h-4 w-4" />
                     Download CV
-                </a>
+                  </Link>
                 </Button>
             </div>
             <div className="md:hidden">
@@ -74,10 +74,10 @@ export default function Home() {
                     </nav>
                     <div className="mt-auto p-4">
                         <Button asChild className="w-full">
-                        <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
+                          <Link href="/cv" target="_blank">
                             <FileText className="mr-2 h-4 w-4" />
                             Download CV
-                        </a>
+                          </Link>
                         </Button>
                     </div>
                     </div>
