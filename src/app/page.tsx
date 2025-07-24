@@ -9,6 +9,7 @@ import { ContactForm } from '@/components/contact-form';
 import { Avatar, AvatarFallback, AvatarImage } from '@/components/ui/avatar';
 import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle';
+import { BackToTopButton } from '@/components/back-to-top-button';
 
 const navLinks = [
     { name: 'Keahlian', href: '#skills' },
@@ -430,6 +431,7 @@ export default function Home() {
           </div>
         </div>
       </footer>
+      <BackToTopButton />
     </div>
   );
 }
