@@ -1,10 +1,11 @@
-import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database } from 'lucide-react';
+import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import Image from 'next/image';
 import Link from 'next/link';
 import { AiReviewForm } from '@/components/ai-review-form';
+import { ContactForm } from '@/components/contact-form';
 
 const socialLinks = [
   { name: 'GitHub', icon: Github, url: 'https://github.com/nafal2002' },
@@ -186,6 +187,22 @@ export default function Home() {
             <AiReviewForm />
           </div>
         </section>
+
+        <section id="contact" className="w-full py-20 md:py-24">
+          <div className="container">
+            <div className="flex flex-col items-center text-center gap-4 mb-12 animate-fade-in-up">
+              <div className="inline-flex items-center rounded-full bg-primary/10 p-2">
+                <Send className="h-8 w-8 text-primary" />
+              </div>
+              <h2 className="font-headline text-3xl font-bold tracking-tighter md:text-4xl">Hubungi Saya</h2>
+              <p className="max-w-2xl text-muted-foreground">
+                Punya pertanyaan atau ingin bekerja sama? Kirimkan saya pesan di bawah ini.
+              </p>
+            </div>
+            <ContactForm />
+          </div>
+        </section>
+
       </main>
 
       <footer className="w-full border-t">
