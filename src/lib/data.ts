@@ -132,13 +132,6 @@ export const projects = [
 
 export const experiences = [
   {
-    icon: Briefcase,
-    title: "Software Engineer Intern",
-    company: "Tech Corp",
-    date: "Jun 2023 - Ags 2023",
-    description: "Mengembangkan dan memelihara fitur untuk aplikasi web utama menggunakan React dan Node.js. Berkolaborasi dengan tim produk untuk memberikan solusi teknis.",
-  },
-  {
     icon: School,
     title: "Sarjana Teknik Informatika",
     company: "Universitas Pelita Bangsa",
