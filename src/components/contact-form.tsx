@@ -68,7 +68,7 @@ export function ContactForm() {
                   <FormItem>
                     <FormLabel>Nama Lengkap</FormLabel>
                     <FormControl>
-                      <Input placeholder="John Doe" {...field} />
+                      <Input placeholder="namamu isii disini" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
@@ -81,7 +81,7 @@ export function ContactForm() {
                   <FormItem>
                     <FormLabel>Alamat Email</FormLabel>
                     <FormControl>
-                      <Input type="email" placeholder="john.doe@example.com" {...field} />
+                      <Input type="email" placeholder="isi email mu @example.com / nomer whatapps mu" {...field} />
                     </FormControl>
                     <FormMessage />
                   </FormItem>
