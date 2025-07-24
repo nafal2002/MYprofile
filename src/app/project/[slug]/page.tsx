@@ -117,5 +117,3 @@ export async function generateStaticParams() {
     slug: project.slug,
   }));
 }
-
-    
