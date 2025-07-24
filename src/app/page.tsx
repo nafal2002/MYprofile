@@ -60,7 +60,7 @@ export default function Home() {
           </Link>
           <nav className="flex items-center space-x-2">
             <Button asChild>
-              <a href="/cv.pdf" download="CV-Nama-Anda.pdf">
+              <a href="/cv.pdf" download="CV-Nafal-Mumtaz-Fuadi.pdf">
                 <FileText className="mr-2 h-4 w-4" />
                 Download CV
               </a>
@@ -74,7 +74,7 @@ export default function Home() {
           <div className="flex flex-col items-start gap-6">
             <Badge variant="outline" className="border-accent text-accent py-1 px-3">Mahasiswa Teknik Informatika</Badge>
             <h1 className="font-headline text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl">
-              Nama Anda
+              Nafal Mumtaz Fuadi
             </h1>
             <p className="max-w-xl text-lg text-muted-foreground">
               Seorang profesional IT yang bersemangat dengan keahlian dalam pengembangan web modern dan solusi perangkat lunak. Siap untuk menciptakan aplikasi yang inovatif dan efisien.
@@ -201,7 +201,7 @@ export default function Home() {
               <span className="font-bold font-headline text-xl">DevFolio</span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} Nama Anda. All Rights Reserved.
+              &copy; {new Date().getFullYear()} Nafal Mumtaz Fuadi. All Rights Reserved.
             </p>
           </div>
           <div className="flex items-center gap-4">

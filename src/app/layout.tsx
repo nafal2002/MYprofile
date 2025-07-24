@@ -4,7 +4,7 @@ import { Toaster } from '@/components/ui/toaster';
 
 export const metadata: Metadata = {
   title: 'DevFolio',
-  description: 'Personal portfolio of an IT professional and informatics student.',
+  description: 'Personal portfolio of Nafal Mumtaz Fuadi, an IT professional and informatics student.',
 };
 
 export default function RootLayout({
