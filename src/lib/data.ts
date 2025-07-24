@@ -149,6 +149,20 @@ export const experiences = [
 
 export const testimonials = [
   {
+    name: "Dr. Ir. Ananto Tri Sasongko, M.Sc.",
+    title: "Dosen Pembimbing I",
+    quote: "Nafal menunjukkan ketekunan dan kemandirian yang luar biasa selama proses bimbingan. Ia proaktif dalam mencari solusi dan selalu terbuka terhadap masukan.",
+    avatar: "https://placehold.co/100x100.png",
+    hint: "male professor",
+  },
+  {
+    name: "Annisa Maulana Majid, S.Kom., M.Kom",
+    title: "Dosen Pembimbing II",
+    quote: "Kemampuan teknis Nafal sangat mumpuni. Ia berhasil menerapkan konsep-konsep kompleks ke dalam proyeknya dengan sangat baik dan rapi.",
+    avatar: "https://placehold.co/100x100.png",
+    hint: "female professor",
+  },
+  {
     name: "Dr. Budi Santoso",
     title: "Dosen Pembimbing Akademik",
     quote: "Nafal adalah mahasiswa yang sangat berdedikasi dan cepat belajar. Kemampuan analisis dan pemecahan masalahnya sangat baik, ia memiliki potensi besar di industri teknologi.",
