@@ -147,8 +147,15 @@ export default function Home() {
             <div className="grid grid-cols-1 gap-8 md:grid-cols-2 lg:grid-cols-3">
               {projects.map((project, i) => (
                 <Card key={project.title} className="flex flex-col overflow-hidden transition-all duration-300 ease-in-out hover:shadow-2xl hover:-translate-y-2 group animate-fade-in-up" style={{animationDelay: `${i * 150}ms`}}>
-                  <CardHeader className="p-0 overflow-hidden">
-                    <Image src={project.image} alt={project.title} width={600} height={400} className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={project.hint} />
+                   <CardHeader className="p-0 overflow-hidden relative">
+                    <Link href={`/project/${project.slug}`}>
+                      <Image src={project.image} alt={project.title} width={600} height={400} className="object-cover transition-transform duration-500 group-hover:scale-105" data-ai-hint={project.hint} />
+                      <div className="absolute inset-0 bg-black/20 flex items-center justify-center opacity-0 group-hover:opacity-100 transition-opacity duration-300">
+                        <span className="text-white font-semibold flex items-center gap-2 bg-black/50 px-4 py-2 rounded-md">
+                          <ArrowRight className="h-4 w-4" /> Lihat Detail
+                        </span>
+                      </div>
+                    </Link>
                   </CardHeader>
                   <CardContent className="flex-grow p-6">
                     <CardTitle className="font-headline text-xl mb-2">{project.title}</CardTitle>
@@ -157,11 +164,16 @@ export default function Home() {
                     </div>
                     <CardDescription>{project.description}</CardDescription>
                   </CardContent>
-                  <CardFooter className="p-6 pt-0">
-                     <Button asChild className="w-full">
-                        <Link href={`/project/${project.slug}`}>
-                            Lihat Detail Proyek <ArrowRight className="ml-2 h-4 w-4" />
-                        </Link>
+                  <CardFooter className="p-6 pt-0 flex gap-4">
+                    <Button asChild className="w-full">
+                        <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                            <LinkIcon className="mr-2 h-4 w-4" /> Live Demo
+                        </a>
+                    </Button>
+                    <Button asChild variant="outline" className="w-full">
+                        <a href={project.githubUrl} target="_blank" rel="noopener noreferrer">
+                            <Github className="mr-2 h-4 w-4" /> Kode Sumber
+                        </a>
                     </Button>
                   </CardFooter>
                 </Card>
@@ -326,5 +338,3 @@ export default function Home() {
     </div>
   );
 }
-
-    
