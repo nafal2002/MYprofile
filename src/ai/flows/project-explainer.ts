@@ -72,25 +72,12 @@ Based on the repository's README, file structure, and code, provide the followin
 `,
 });
 
-const imageGenPrompt = ai.definePrompt({
-    name: 'projectImageGenPrompt',
-    input: { schema: z.object({
-        title: z.string(),
-        description: z.string(),
-    })},
-    prompt: `Generate a compelling, high-quality cover image for a software project. The image should be abstract and visually represent the project's concept.
+const imageGenPromptText = `Generate a compelling, high-quality cover image for a software project. The image should be abstract and visually represent the project's concept.
 
-Project Title: {{{title}}}
-Project Description: {{{description}}}
+Project Title: {{title}}
+Project Description: {{description}}
 
-Style guidance: digital art, abstract, vibrant colors, futuristic, clean, and professional.`
-});
-
-const ttsPrompt = ai.definePrompt({
-    name: 'projectTtsPrompt',
-    input: { schema: z.string() },
-    prompt: `{{{input}}}`
-});
+Style guidance: digital art, abstract, vibrant colors, futuristic, clean, and professional.`;
 
 
 // Define Genkit Flow
@@ -112,7 +99,7 @@ const projectExplainerFlow = ai.defineFlow(
         // Generate Image
         ai.generate({
             model: 'googleai/gemini-2.0-flash-preview-image-generation',
-            prompt: await imageGenPrompt.render({input: {title: textOutput.title, description: textOutput.description}}),
+            prompt: imageGenPromptText.replace('{{title}}', textOutput.title).replace('{{description}}', textOutput.description),
             config: {
                 responseModalities: ['TEXT', 'IMAGE'],
             },
@@ -120,7 +107,7 @@ const projectExplainerFlow = ai.defineFlow(
         // Generate Audio
         ai.generate({
             model: 'googleai/gemini-2.5-flash-preview-tts',
-            prompt: await ttsPrompt.render({input: `A summary of the project: ${textOutput.title}. ${textOutput.description}`}),
+            prompt: `A summary of the project: ${textOutput.title}. ${textOutput.description}`,
             config: {
                 responseModalities: ['AUDIO'],
                 speechConfig: {
