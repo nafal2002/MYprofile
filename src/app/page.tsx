@@ -1,5 +1,6 @@
 
-import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send, Quote, School, Calendar, User, Menu } from 'lucide-react';
+
+import { FileText, Github, Linkedin, Briefcase, Mail, ArrowRight, Bot, Code, Link as LinkIcon, Server, Database, Send, Quote, School, Calendar, User, Menu, Wand2 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -32,6 +33,9 @@ export default function Home() {
             {navLinks.map((link) => (
               <Link key={link.name} href={link.href} className="text-foreground/60 transition-colors hover:text-foreground/80">{link.name}</Link>
             ))}
+             <Link href="/project-explainer" className="text-foreground/60 transition-colors hover:text-foreground/80 flex items-center gap-1">
+              AI Explainer <Wand2 className="h-4 w-4" />
+            </Link>
           </nav>
           <div className="flex items-center gap-2">
             <div className="hidden md:flex items-center space-x-2">
@@ -64,6 +68,9 @@ export default function Home() {
                         {navLinks.map((link) => (
                         <Link key={link.name} href={link.href} className="text-lg text-foreground/80 transition-colors hover:text-foreground">{link.name}</Link>
                         ))}
+                         <Link href="/project-explainer" className="text-lg text-foreground/80 transition-colors hover:text-foreground flex items-center gap-2">
+                            AI Explainer <Wand2 className="h-5 w-5" />
+                        </Link>
                     </nav>
                     <div className="mt-auto p-4">
                         <Button asChild className="w-full">
@@ -307,3 +314,5 @@ export default function Home() {
     </div>
   );
 }
+
+    

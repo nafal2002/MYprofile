@@ -1,6 +1,8 @@
+
 'use server';
 
 import { portfolioReview, type PortfolioReviewInput } from '@/ai/flows/portfolio-review';
+import { projectExplainer, type ProjectExplainerInput, type ProjectExplainerOutput } from '@/ai/flows/project-explainer';
 import { z } from 'zod';
 import { Resend } from 'resend';
 
@@ -14,6 +16,16 @@ export async function getPortfolioReview(input: PortfolioReviewInput): Promise<{
   } catch (error) {
     console.error('Error in portfolio review action:', error);
     return { success: false, error: 'Terjadi kesalahan pada server saat memproses permintaan Anda.' };
+  }
+}
+
+export async function explainProject(input: ProjectExplainerInput): Promise<{ success: boolean, data?: ProjectExplainerOutput | null, error?: string }> {
+  try {
+    const result = await projectExplainer(input);
+    return { success: true, data: result };
+  } catch (error: any) {
+    console.error('Error in project explainer action:', error);
+    return { success: false, error: error.message || 'Terjadi kesalahan pada server saat memproses permintaan Anda.' };
   }
 }
 
@@ -62,3 +74,5 @@ export async function sendContactMessage(data: z.infer<typeof contactFormSchema>
         return { success: false, error: 'Terjadi kesalahan pada server saat mengirim pesan.' };
     }
 }
+
+    
