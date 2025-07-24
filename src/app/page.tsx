@@ -11,8 +11,10 @@ import { Sheet, SheetContent, SheetTrigger } from '@/components/ui/sheet';
 import { ThemeToggle } from '@/components/theme-toggle';
 import { BackToTopButton } from '@/components/back-to-top-button';
 import { navLinks, socialLinks, skills, projects, experiences, testimonials, blogPosts } from '@/lib/data';
+import { CopyButton } from '@/components/copy-button';
 
 export default function Home() {
+  const email = 'nafalmumtaz93@gmail.com';
   return (
     <div className="flex flex-col min-h-screen bg-background">
       <header className="sticky top-0 z-50 w-full border-b border-border/40 bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60 animate-fade-in-down">
@@ -92,11 +94,15 @@ export default function Home() {
               </Button>
               <div className="flex items-center gap-4">
                 {socialLinks.map((link) => (
-                  <Button key={link.name} variant="outline" size="icon" asChild className="transition-transform duration-300 hover:scale-110 hover:bg-accent/20">
-                    <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
-                      <link.icon className="h-5 w-5" />
-                    </a>
-                  </Button>
+                  link.name === 'Email' ? (
+                    <CopyButton key={link.name} textToCopy={email} />
+                  ) : (
+                    <Button key={link.name} variant="outline" size="icon" asChild className="transition-transform duration-300 hover:scale-110 hover:bg-accent/20">
+                      <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
+                        <link.icon className="h-5 w-5" />
+                      </a>
+                    </Button>
+                  )
                 ))}
               </div>
             </div>
@@ -325,11 +331,15 @@ export default function Home() {
           </div>
           <div className="flex items-center gap-4">
             {socialLinks.map((link) => (
-              <Button key={link.name} variant="ghost" size="icon" asChild className="transition-colors duration-300 hover:bg-accent/50">
-                <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
-                  <link.icon className="h-5 w-5" />
-                </a>
-              </Button>
+               link.name === 'Email' ? (
+                <CopyButton key={link.name} textToCopy={email} />
+              ) : (
+                <Button key={link.name} variant="ghost" size="icon" asChild className="transition-colors duration-300 hover:bg-accent/50">
+                  <a href={link.url} target="_blank" rel="noopener noreferrer" aria-label={link.name}>
+                    <link.icon className="h-5 w-5" />
+                  </a>
+                </Button>
+              )
             ))}
           </div>
         </div>
@@ -338,3 +348,5 @@ export default function Home() {
     </div>
   );
 }
+
+    
