@@ -19,7 +19,7 @@ export default function CVPage() {
                     {/* Header */}
                     <header className="flex flex-col sm:flex-row items-center gap-8 mb-12">
                         <Avatar className="h-32 w-32 border-4 border-primary">
-                            <AvatarImage src="https://i.ibb.co/9gX1PqK/IMG-6065.jpg" alt="Nafal Mumtaz Fuadi" />
+                            <AvatarImage src="https://avatars.githubusercontent.com/u/92731254?v=4" alt="Nafal Mumtaz Fuadi" />
                             <AvatarFallback>NMF</AvatarFallback>
                         </Avatar>
                         <div className="text-center sm:text-left">
