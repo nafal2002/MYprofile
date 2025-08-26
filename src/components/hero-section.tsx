@@ -79,7 +79,7 @@ export function HeroSection() {
         </div>
       </div>
       <div className="relative hidden h-full min-h-[300px] w-full items-center justify-center md:flex animate-slide-in-from-right z-10">
-         <Image src="https://avatars.githubusercontent.com/u/92731254?v=4" alt="Nafal Mumtaz Fuadi" width={500} height={500} className="rounded-full shadow-2xl object-cover aspect-square animate-zoom-in" />
+         <Image src="https://i.ibb.co/9gX1PqK/IMG-6065.jpg" alt="Nafal Mumtaz Fuadi" width={400} height={400} className="rounded-full shadow-2xl object-cover aspect-square animate-zoom-in" />
          <div className="absolute -bottom-4 -right-4 rounded-full bg-card p-4 shadow-lg animate-bounce-slow">
             <div className="flex items-center gap-3">
                 <div className="bg-primary/10 p-2 rounded-full"><Bot className="h-6 w-6 text-primary" /></div>
