@@ -292,7 +292,7 @@ export default function Home() {
               <span className="font-bold font-headline text-xl">Nafal</span>
             </Link>
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} Nafal Mumtaz Fuadi. All Rights Reserved.
+              &copy; {new Date().getFullYear()} Nafal Mumtaz Fuadi, S.Kom. All Rights Reserved.
             </p>
           </div>
           <div className="flex items-center gap-4">

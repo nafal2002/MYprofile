@@ -23,7 +23,7 @@ export default function CVPage() {
                             <AvatarFallback>NMF</AvatarFallback>
                         </Avatar>
                         <div className="text-center sm:text-left">
-                            <h1 className="font-headline text-4xl sm:text-5xl font-bold text-primary">Nafal Mumtaz Fuadi</h1>
+                            <h1 className="font-headline text-4xl sm:text-5xl font-bold text-primary">Nafal Mumtaz Fuadi, S.Kom</h1>
                             <h2 className="text-xl sm:text-2xl text-muted-foreground mt-1">Mahasiswa Teknik Informatika & Profesional IT</h2>
                             <p className="mt-4 text-muted-foreground max-w-xl">
                                 Profesional IT yang bersemangat dengan keahlian dalam pengembangan web modern dan solusi perangkat lunak, siap untuk menciptakan aplikasi yang inovatif dan efisien.

@@ -81,7 +81,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
       <footer className="w-full border-t mt-12">
         <div className="container flex items-center justify-center py-8">
             <p className="text-sm text-muted-foreground">
-              &copy; {new Date().getFullYear()} Nafal Mumtaz Fuadi. All Rights Reserved.
+              &copy; {new Date().getFullYear()} Nafal Mumtaz Fuadi, S.Kom. All Rights Reserved.
             </p>
         </div>
       </footer>

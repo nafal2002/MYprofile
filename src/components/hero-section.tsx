@@ -52,7 +52,7 @@ export function HeroSection() {
       <div className="relative z-10 flex flex-col items-start gap-6 animate-slide-in-from-left">
         <Badge variant="outline" className="border-accent text-accent py-1 px-3 animate-fade-in">Mahasiswa Teknik Informatika</Badge>
         <h1 className="font-headline text-4xl font-bold tracking-tighter md:text-5xl lg:text-6xl animate-fade-in animation-delay-200">
-          Nafal Mumtaz Fuadi
+          Nafal Mumtaz Fuadi, S.Kom
         </h1>
         <p className="max-w-xl text-lg text-muted-foreground animate-fade-in animation-delay-400">
           Seorang profesional IT yang bersemangat dengan keahlian dalam pengembangan web modern dan solusi perangkat lunak. Siap untuk menciptakan aplikasi yang inovatif dan efisien.
