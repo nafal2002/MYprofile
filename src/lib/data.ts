@@ -154,10 +154,10 @@ export const experiences = [
   },
   {
     icon: School,
-    title: "Sarjana Teknik Informatika",
+    title: "Sarjana Komputer (S.Kom)",
     company: "Universitas Pelita Bangsa",
     date: "2021 - 2025",
-    description: "Fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data. Aktif dalam himpunan mahasiswa dan beberapa proyek akademik.",
+    description: "Lulus dari program studi Teknik Informatika dengan fokus pada pengembangan perangkat lunak, kecerdasan buatan, dan struktur data.",
   }
 ];
 
